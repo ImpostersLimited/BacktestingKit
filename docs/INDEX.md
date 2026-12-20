@@ -45,6 +45,6 @@ This directory contains the markdown companion docs for BacktestingKit. Use this
 - `../ROADMAP.md` — master checklist for all planned/completed engine work.
 - `PARITY_TESTING.md` — JS parity runner setup and expectations.
 - `RELEASE_CHECKLIST.md` — release gate checklist.
-- `RELEASE_NOTES_v0.1.x.md` — prepared release notes for the current `v0.1.x` release track.
+- `RELEASE_NOTES_v0.1.x.md` — historical notes from the `v0.1.x` release track.
 - `RELEASE_NOTES_v0.1.0.md` — historical release notes for the first public release.
 - `OPEN_SOURCE_MAINTAINERS.md` — maintenance policy and contribution standards.

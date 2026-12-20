@@ -15,19 +15,19 @@ jobs:
       fail-fast: false
       matrix:
         configuration: [debug, release]
-        xcode: [default, "27.1"]
+        xcode: [default, "27.3"]
         include:
           - xcode: default
             runner: macos-latest
-          - xcode: "27.1"
+          - xcode: "27.3"
             runner: xcode-27
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Select stable Xcode 27.1
-        if: matrix.xcode == '27.1'
-        run: sudo xcode-select -s /Applications/Xcode_27.1.app/Contents/Developer
+      - name: Select Xcode ${{ matrix.xcode }}
+        if: matrix.xcode != 'default'
+        run: sudo xcode-select -s "/Applications/Xcode_${{ matrix.xcode }}.app/Contents/Developer"
 
       - name: Show Swift version
         run: |
