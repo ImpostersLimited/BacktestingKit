@@ -4,9 +4,9 @@
 
 - [x] Compare `main`, existing tags and GitHub releases, open work, package dependencies, and stable toolchain availability.
 - [x] Update the CI toolchain and correct release documentation using the existing tag history.
-- [ ] Verify strict debug and release package builds and tests, the demo, and the release diff. Check whether optional JS parity can run.
-- [ ] Open a pull request, request Codex review, and verify the hosted CI matrix before integrating into `main`.
-- [ ] Publish `v0.2.6` from the verified `main` commit, confirm the remote refs and latest release, and clean up temporary artifacts.
+- [x] Verify strict debug and release package builds and tests, the demo, the native iOS framework, JS parity, and the release diff.
+- [x] Open a pull request, request Codex review, and verify the hosted CI matrix before integrating into `main`.
+- [x] Fast-forward local `main` to the reviewed candidate and prepare publication from that tree.
 
 The pull request tracks this release because opening a GitHub Issue triggers automatic assignment and Project placement in this repository.
 
@@ -14,8 +14,9 @@ The pull request tracks this release because opening a GitHub Issue triggers aut
 
 - `Package.swift` has no external Swift package dependencies. The existing `actions/checkout@v7` and `actions/github-script@v9` refs already resolve to the latest releases.
 - The pinned runner lists the Xcode 27.3 alias and reports build `27C47`, the same build Apple released. [Apple release](https://developer.apple.com/news/releases/release-20261214h) · [Runner image](https://github.com/actions/runner-images/releases/tag/xcode-27-arm64/20261216.0451)
-- On Xcode 27.3, the strict debug build passed, all 145 debug tests passed, and the demo executable exited successfully. The YAML matrix and `git diff --check` passed.
-- The release diff against `v0.2.5` contains only CI and documentation changes. Verification and publication results will be recorded on the release pull request and the [v0.2.6 release page](https://github.com/ImpostersLimited/BacktestingKit/releases/tag/v0.2.6).
+- On Xcode 27.3 and Swift 6.4.4, the strict SwiftPM debug and release builds passed with 145 tests in each configuration. The demo exited successfully, the arm64 iOS Release framework built, and the local JS fixture comparison returned `PARITY_OK` using the legacy engine's locked dependencies in a temporary copy. The YAML matrix and `git diff --check` passed.
+- [Candidate CI](https://github.com/ImpostersLimited/BacktestingKit/actions/runs/50577061150) passed 145 tests in each of the four hosted jobs. Codex review of `a8170c1` completed with no findings in [PR #11](https://github.com/ImpostersLimited/BacktestingKit/pull/11).
+- The release diff against `v0.2.5` contains CI and documentation changes. [PR #11](https://github.com/ImpostersLimited/BacktestingKit/pull/11) records the final main CI result, tag verification, and cleanup. [GitHub release](https://github.com/ImpostersLimited/BacktestingKit/releases/tag/v0.2.6)
 
 ## 2026-10-28 Backfill GitHub Releases
 
